@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100711">
+<title>After Dark — Couple Truth or Dare</title>
+<style>
+:root{--bg:#09060d;--panel:#160d1b;--panel2:#211027;--pink:#ff3d79;--purple:#a855f7;--text:#fff3fa;--muted:#bba9bd;--line:#45234b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 15% 0%,#48133d 0,transparent 38%),radial-gradient(ellipse at 90% 25%,#29134d 0,transparent 35%),var(--bg);display:flex;justify-content:center;padding:24px 14px}
+.wrap{width:min(760px,100%);margin:auto}.top{text-align:center;margin:12px 0 24px}.logo{font-size:12px;letter-spacing:5px;color:#ff80a8;font-weight:800}.heart{font-size:34px;filter:drop-shadow(0 0 15px #ff2878);margin:8px}.top h1{font-size:clamp(36px,8vw,62px);line-height:1;margin:4px 0 10px;letter-spacing:-2px}.top h1 span{background:linear-gradient(100deg,#ff477e,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);font-size:14px}
+.panel{background:linear-gradient(145deg,#1c1022ed,#100b16f2);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 18px 70px #0008,0 0 35px #a855f71a}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:#d8c5dc;font-size:12px;margin:0 0 7px}.field input{width:100%;background:#0c0811;border:1px solid #54305d;border-radius:12px;padding:13px;color:white;font-size:15px;outline:none}.field input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff3d7920}
+.rules{margin:16px 0 0;color:var(--muted);font-size:12px;line-height:1.6}.btn{border:0;border-radius:14px;padding:14px 18px;color:white;font-weight:800;font-size:14px;cursor:pointer;transition:.18s transform,.18s filter}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(100deg,#f52e70,#a13cf0);box-shadow:0 8px 24px #d72d8238}.secondary{background:#291832;border:1px solid #5b3565}.ghost{background:transparent;border:1px solid #65436b;color:#e9d9ef}.full{width:100%;margin-top:18px}
+.game{display:none}.status{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.pill{border:1px solid #61315d;background:#291326;border-radius:999px;padding:8px 12px;font-size:11px;color:#ffc1d7;letter-spacing:.5px}.turn{color:var(--muted);font-size:13px}.progress{height:5px;background:#302037;border-radius:9px;overflow:hidden;margin:0 0 20px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .3s}
+.card{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 20px;border:1px solid #65325d;border-radius:22px;background:radial-gradient(circle at 50% 0%,#4a1740 0,transparent 60%),linear-gradient(145deg,#211126,#120b18);position:relative;overflow:hidden}.card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid #ff5a9a22;box-shadow:0 0 0 25px #ff5a9a08,0 0 0 50px #a855f708;top:-135px}.kind{font-size:11px;letter-spacing:3px;color:#ff83ad;font-weight:900}.prompt{font-size:clamp(23px,5vw,34px);line-height:1.3;font-weight:750;max-width:570px;margin:20px 0;position:relative}.hint{font-size:12px;color:#bdaabd;line-height:1.5}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.choices .btn{padding:17px;font-size:16px}.actions{display:flex;gap:10px}.actions .btn{flex:1}.bottom{display:flex;justify-content:space-between;gap:10px;margin-top:17px;align-items:center}.tiny{font-size:11px;color:#9e8ca2}.safe{font-size:11px;color:#c6b5ca;line-height:1.5;margin-top:16px;border-top:1px solid #39253e;padding-top:13px}
+@media(max-width:520px){body{padding:14px 10px}.panel{padding:16px;border-radius:20px}.setup-grid{grid-template-columns:1fr}.card{min-height:280px;padding:24px 16px}.bottom{flex-wrap:wrap}.actions{flex-direction:column}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">A GAME FOR TWO</div><div class="heart">♥</div><h1>AFTER <span>DARK</span></h1><div class="sub">Truth or Dare · Couple Edition</div></header>
+<section class="panel" id="setup">
+  <div class="field"><label for="me">YOUR NAME</label><input id="me" maxlength="18" placeholder="Your name"></div>
+  <div class="rules">শুধু ১৮+ দের জন্য। মিষ্টি থেকে শুরু, ধীরে ধীরে bold। কার্ড পূরণ করলে ১ point। যেটা ভালো না লাগে Skip করো।</div>
+  <button class="btn primary full" id="start">CREATE ROOM ♥</button>
+  <div class="field" id="invite" style="display:none;margin-top:14px"><label for="link">PARTNER LINK</label><input id="link" readonly><button class="btn secondary full" id="copy">COPY LINK</button></div>
+</section>
+<section class="panel game" id="game">
+  <div class="status"><span class="pill" id="level">LEVEL 1 · WARM UP</span><span class="turn" id="turn">Player 1's turn</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <p class="sub" id="score" style="text-align:center"></p>
+  <div class="card">
+    <div class="kind" id="kind">READY?</div>
+    <div class="prompt" id="prompt">Choose your challenge.</div>
+    <div class="hint" id="hint">No pressure. Just the two of you.</div>
+  </div>
+  <div class="choices" id="choices">
+    <button class="btn secondary" id="truth">♡ TRUTH</button>
+    <button class="btn primary" id="dare">⚡ DARE</button>
+  </div>
+  <div class="actions" id="actions" style="display:none">
+    <button class="btn secondary" id="skip">SKIP THIS</button>
+    <button class="btn primary" id="next">DONE ♥</button>
+  </div>
+  <button class="btn ghost full" id="bold">🔥 সরাসরি BOLD LEVEL (দুজন রাজি থাকলে)</button>
+  <div class="bottom"><span class="tiny" id="count">TURN 1</span><button class="btn ghost" id="share">↗ SHARE GAME</button><button class="btn ghost" id="restart">RESTART</button></div>
+  <div class="safe">♥ Consent first: either person can pass, pause or stop at any time. No explanations needed. Keep every dare mutually comfortable and private.</div>
+</section>
+  <p class="sub" id="net" role="status" style="text-align:center"></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+const decks={warm:{truth:['প্রথমবার আমাকে দেখে কী মনে হয়েছিল?', 'আমার কোন ছোট অভ্যাসটা তোমার সবচেয়ে ভালো লাগে?', 'আমাকে নিয়ে কখন সবচেয়ে বেশি jealous হয়েছ?', 'কোন গান শুনলে আমার কথা মনে পড়ে?', 'আমাকে লুকিয়ে কতবার আমার ছবি দেখো?', 'দেখা হলে প্রথমে কী করতে চাও?'],dare:['২০ সেকেন্ড ক্যামেরায় চোখে চোখ রাখো, হাসা যাবে না।', 'সিনেমার হিরোর মতো করে আমাকে propose করো।', 'আমার জন্য দুই লাইনের একটা ছড়া বানাও।', 'আমি রাগ করলে যেভাবে কথা বলি, সেটা নকল করো।', 'আমার একটা মিষ্টি নতুন ডাকনাম দাও।']},flirty:{truth:['আমাকে কখন সবচেয়ে hot লাগে?', 'আমার ঠোঁট, চোখ না হাসি: কোনটা তোমাকে বেশি টানে?', 'আমাকে কোন পোশাকে দেখলে চোখ ফেরাতে পারো না?', 'কখনো আমাকে নিয়ে দুষ্টু স্বপ্ন দেখেছ? একটু hint দাও।', 'আমাদের প্রথম (বা স্বপ্নের) kiss কেমন হওয়া চাই?', 'রাতে আমাকে সবচেয়ে বেশি miss করো কখন?'],dare:['সবচেয়ে romantic গলায় আমার নাম ধরে ডাকো।', 'ক্যামেরায় একটা flying kiss দাও, slow motion এ।', '৩০ সেকেন্ড আমার সাথে এমনভাবে flirt করো যেন প্রথম দেখা।', 'ফিসফিস করে বলো আমার কী তোমাকে পাগল করে।', 'একটা গান চালিয়ে আমার জন্য নাচো।']},deep:{truth:['আমাদের সম্পর্কে তোমার সবচেয়ে বড় ভয় কী?', 'কখন আমার কাছে নিজেকে সবচেয়ে নিরাপদ লেগেছে?', 'দূরে থাকলে তোমার সবচেয়ে কষ্ট হয় কখন?', 'আমার কাছ থেকে কী আরেকটু বেশি চাও?', 'পাঁচ বছর পর আমাদের কোথায় দেখো?'],dare:['আমাকে নিয়ে তিনটা জিনিস বলো যার জন্য তুমি কৃতজ্ঞ।', 'এমন একটা কথা বলো যা আগে বলতে লজ্জা পেয়েছ।', 'দেখা হলে রাখবে, এমন একটা promise করো।', 'আমাকে একটা ছোট্ট ভালোবাসার voice message পাঠাও।']},spicy:{truth:['দেখা হলে আমাকে কোথায় প্রথম kiss করতে চাও?', 'আমার কোন ছোঁয়ায় তোমার heartbeat বেড়ে যায়?', 'আমাদের নিয়ে তোমার সবচেয়ে bold fantasy কী? যতটুকু comfortable ততটুকু বলো।', 'Intimate মুহূর্তে কী তোমার ভালো লাগে, আর কী একদম না?', 'আমার কোন জিনিসটা তোমাকে সবচেয়ে বেশি আকর্ষণ করে?', 'তুমি কি lead করতে পছন্দ করো, নাকি আমি করলে?', 'একটা পুরো রাত শুধু আমাদের হলে কী করতে চাও?', 'কখন ইচ্ছে হয়েছিল আমাকে জড়িয়ে আর না ছাড়তে?'],dare:['চোখের দিকে তাকিয়ে বলো দেখা হলে আমার সাথে কী করবে।', 'তোমার সবচেয়ে seductive চাহনিটা দাও, ১৫ সেকেন্ড।', 'গলার স্বর নিচু করে একটা দুষ্টু কথা বলো।', 'আমাদের next date night টা শুরু থেকে শেষ পর্যন্ত বর্ণনা করো।', "দেখা হলে পাবে, এমন একটা 'kiss coupon' ঘোষণা করো।", 'এক মিনিট শুধু বলো আমার কী কী তোমার sexy লাগে।']}};
+decks.spicy.truth.push(...['আমার কোন কথায় তুমি সাথে সাথে গলে যাও?', 'ঘাড়ে, কানে না কপালে: কোথায় kiss সবচেয়ে বেশি চাও?', 'আমাকে ভেবে রাতে ঘুম উড়ে গেছে কখনো? কী ভাবছিলে?', 'দেখা হলে কতক্ষণ জড়িয়ে ধরে রাখবে, তারপর?', 'আমার কোন ছবিটা দেখে তোমার মাথা ঘুরে গিয়েছিল?', 'বৃষ্টির রাতে আমরা একা থাকলে কী হতো?', 'তুমি আস্তে-ধীরে romance চাও, নাকি হঠাৎ টেনে কাছে নেওয়া?', 'আমাকে কোন দুষ্টু নামে ডাকতে ইচ্ছে করে?', 'কোন সময় আমাকে না ছুঁয়ে থাকা সবচেয়ে কঠিন লাগবে?', 'আমার গলার কোন সুরটা তোমাকে পাগল করে?', 'আমাদের প্রথম private date নিয়ে কী কল্পনা করো?', 'এমন কী আছে যা করতে চাও কিন্তু বলতে লজ্জা পাও?', 'আমার কোন পারফিউম বা গন্ধ তোমাকে টানে?', 'কখনো চেয়েছ call টা শেষ না হোক? তখন মনে কী চলছিল?', 'আমাকে tease করতে ভালো লাগে, নাকি আমার tease খেতে?', 'সকালে পাশে ঘুম ভাঙলে প্রথমে কী করবে?']);
+decks.spicy.dare.push(...['ঠোঁট কামড়ে ৫ সেকেন্ড ক্যামেরায় তাকিয়ে থাকো।', "এমনভাবে 'good night' বলো যেন আমি ঘুমাতে না পারি।", 'দেখা হলে প্রথম ৫ মিনিটের plan ফিসফিস করে বলো।', 'আমার শরীরের তোমার প্রিয় তিনটা জিনিস বলো, ভদ্রতা রেখে দুষ্টুভাবে।', 'চোখ বন্ধ করে বর্ণনা করো আমি পাশে থাকলে কী করতে।', 'আমাকে লাজুক বানাতে পারে এমন একটা লাইন বলো।', 'একটা slow গানে ৩০ সেকেন্ড আমার জন্য নাচো।', 'ক্যামেরায় আস্তে করে wink আর flying kiss দাও।', 'একটা দুষ্টু message type করে পাঠাও, emoji সহ।', 'তুমি boss: আমাকে একটা মিষ্টি দুষ্টু হুকুম দাও।', "ভারী গলায় বলো 'আমি তোমাকে চাই', হাসা যাবে না।"]);
+decks.flirty.truth.push(...['আমার হাসিতে প্রথম কবে ফিদা হয়েছিলে?', 'আমাকে kiss করতে সবচেয়ে বেশি ইচ্ছে হয় কখন?', 'আমি শাড়ি/পাঞ্জাবি পরলে তোমার কী অবস্থা হয়?', 'আমার কোন message বারবার পড়ো?', 'কে বেশি দুষ্টু, তুমি না আমি? প্রমাণ দাও।', 'আমাকে প্রথমে propose করার আগে মনে কী চলছিল?', 'আমার হাত ধরলে কেমন লাগবে বলে ভাবো?', 'আমাকে নিয়ে কার কাছে সবচেয়ে বেশি গল্প করেছ?']);
+decks.flirty.dare.push(...['একটা cheesy pickup line দিয়ে আমাকে পটাও।', "এক মিনিট 'জান' ছাড়া আর কোনো নামে ডাকবে না।", 'আমার চোখ নিয়ে তিন লাইনের কবিতা বানাও।', 'লজ্জা পাওয়া face টা অভিনয় করে দেখাও।', 'আমাকে এমন compliment দাও যা আগে কখনো দাওনি।', 'একটা romantic গান গেয়ে শোনাও।', "আমি যেভাবে 'miss you' বলি, নকল করো।", 'হাতে heart বানিয়ে screenshot নেওয়ার সময় দাও।']);
+decks.warm.truth.push(...['আমাদের প্রথম কথার কী মনে আছে?', 'আমার রান্না খেতে হলে কী খেতে চাইবে?', 'আমাকে কোন cartoon character মনে হয়?', 'আমাদের সবচেয়ে হাস্যকর ঝগড়া কোনটা?', 'একসাথে কোথায় ঘুরতে যেতে চাও?', 'আমার কোন কথা শুনে সবচেয়ে হেসেছ?']);
+decks.warm.dare.push(...['আমার হাসি নকল করো।', '৩০ সেকেন্ডে আমার পাঁচটা ভালো গুণ বলো।', 'সবচেয়ে funny face বানাও।', 'তোমার phone এ আমার নাম কী দিয়ে save করা, বলো।', 'আবহাওয়ার খবরের মতো করে আমাদের প্রেমের খবর পড়ো।']);
+decks.deep.truth.push(...['আমার কোন কথায় কষ্ট পেয়েও বলোনি?', 'কখন বুঝলে আমাকে সত্যি ভালোবাসো?', 'দূরত্ব শেষ হলে প্রথম কী বদলাবে?', 'আমার কাছে কোন কথা শুনতে সবচেয়ে ভালো লাগে?', 'রাগ করলে তোমাকে কীভাবে মানাবো?']);
+decks.deep.dare.push(...['এক মিনিট শুধু আমার কথা শোনো, মাঝে কিছু বলবে না।', 'আমাদের ভবিষ্যতের একটা দিন বর্ণনা করো।', 'যে কারণে আমাকে ছাড়তে পারবে না, সেটা বলো।', 'একটা পুরনো ভুলের জন্য মন থেকে sorry বলো।']);
+decks.spicy.truth.push(...['আমাকে কোন রঙের পোশাকে সবচেয়ে sexy লাগে?', 'Kiss এর সময় আমার হাত কোথায় থাকলে ভালো লাগবে?', 'আমাকে নিয়ে শেষ দুষ্টু চিন্তাটা কখন এসেছিল?', 'অন্ধকার ঘরে আমরা দুজন: প্রথম move কে দেবে?', 'আমার কোন আচরণ অজান্তেই তোমাকে উত্তেজিত করে?', 'তোমার স্বপ্নের রাতে কোন গান বাজবে?', 'আস্তে কানে কানে কী শুনলে তুমি কেঁপে উঠবে?', 'দেখা হলে lift এ একা পেলে কী করবে?', 'আমাকে অপেক্ষা করিয়ে tease করতে পারবে কতক্ষণ?', 'তোমার শরীরের কোথায় ছুঁলে সবচেয়ে সুড়সুড়ি আর ভালো লাগা একসাথে হয়?', 'কোন জায়গায় লুকিয়ে kiss করার ইচ্ছে আছে?', 'আমার কোন দুষ্টুমি তুমি বারবার চাও?', 'প্রথমবার কাছে আসার মুহূর্তে সবচেয়ে কী নিয়ে nervous হবে?', 'আমাকে massage দিলে কোথা থেকে শুরু করবে?', 'আমাদের honeymoon এর প্রথম রাত কেমন কল্পনা করো?']);
+decks.spicy.dare.push(...['আমার দিকে তাকিয়ে ধীরে ধীরে চুল ঠিক করো।', 'তোমার সবচেয়ে মাদক গলায় একটা গল্পের প্রথম তিন লাইন বলো।', 'দেখা হলে কোথায় কোথায় kiss দেবে, তিনটা জায়গা বলো।', 'আমাকে এমন একটা teaser বলো যার শেষটা দেখা হলে বলবে।', 'চোখের ইশারায় বোঝাও তুমি কী চাও, আমি guess করবো।', 'একটা romantic scene অভিনয় করো যেখানে আমি পাশে আছি।', '১০ সেকেন্ড কিছু না বলে শুধু দুষ্টু হাসি দাও।', 'আমাকে ভেবে একটা গরম দুই লাইনের ছড়া বানাও।', 'আমার কোন দুষ্টু ইচ্ছা পূরণ করবে, একটা কথা দাও।', 'Voice message এ খুব আস্তে বলো তুমি আমাকে কতটা চাও।']);
+decks.flirty.truth.push(...['প্রথম দেখায় আমার কোথায় চোখ গিয়েছিল?', 'আমাকে কখন সবচেয়ে cute আর কখন সবচেয়ে hot লাগে?', 'আমার কাছ থেকে কেমন good morning চাও?', 'Crush থাকা অবস্থায় সবচেয়ে বোকা কাজ কী করেছিলে?', 'আমার কোন nickname তোমার গোপনে পছন্দ?', 'আমাকে জ্বালাতে তোমার প্রিয় উপায় কী?', 'কোন আবহাওয়ায় আমাকে সবচেয়ে কাছে চাও?', 'আমার কোন জামা তুমি নিজের কাছে রাখতে চাও?', 'আমাকে দেখে কখনো কথা আটকে গেছে?', 'তোমার perfect flirt line কোনটা?']);
+decks.flirty.dare.push(...['Radio jockey হয়ে আমার রূপের বর্ণনা দাও।', 'আমাকে প্রথমবার দেখার অভিনয় করো।', 'তিনটা emoji দিয়ে তোমার এখনকার mood বোঝাও।', 'আমার জন্য একটা প্রেমের slogan বানাও।', 'রাগী প্রেমিক বা প্রেমিকা সেজে ৩০ সেকেন্ড অভিমান করো।', 'আমার নাম দিয়ে একটা ছোট গান বানাও।', "একটা dramatic 'তোমায় ছাড়া বাঁচবো না' dialogue দাও।", 'চশমা বা চুল দিয়ে নতুন look বানিয়ে দেখাও।']);
+decks.warm.truth.push(...['ছোটবেলার কোন কথা আমাকে এখনো বলোনি?', 'আমার সাথে কোন খাবার share করতে চাও না?', 'আমরা সিনেমা হলে কোন নাম হতো?', 'আজকের দিনের সবচেয়ে ভালো মুহূর্ত কী?', 'আমাকে তিনটা শব্দে বর্ণনা করো।', 'আমার কোন অভ্যাসে বিরক্ত হও, কিন্তু ভালোও লাগে?']);
+decks.deep.truth.push(...['কোন মুহূর্তে আমাকে সবচেয়ে বেশি দরকার ছিল?', 'আমাদের নিয়ে পরিবারকে বলতে কী ভয় লাগে?', 'ভালোবাসা তোমার কাছে কাজে দেখালে কেমন?', 'আমি বদলে যাই এমন কোনো ভয় হয়?']);
+const $=id=>document.getElementById(id);
+const room=new URLSearchParams(location.hash.slice(1)).get("r"), host=!room;
+let net,me=host?0:1,G=null,used=[];
+const note=t=>$("net").textContent=t;
+const levels=[["warm","LEVEL 1 · WARM UP"],["flirty","LEVEL 2 · FLIRTY"],["deep","LEVEL 3 · DEEP"],["spicy","LEVEL 4 · BOLD 18+ 🔥"]];
+const stage=r=>levels[r<2?0:r<5?1:r<9?2:3];
+function render(){
+ if(!G)return;$("setup").style.display="none";$("game").style.display="block";
+ const mine=G.turn===me,c=G.card;
+ $("score").textContent=G.players[0]+" "+G.score[0]+" ♥ "+G.score[1]+" "+G.players[1];
+ $("level").textContent=stage(G.round)[1];
+ $("turn").textContent=mine?"Your turn":G.players[G.turn]+"'s turn";
+ $("count").textContent="TURN "+(G.round+1);$("bar").style.width=Math.min(100,G.round/12*100)+"%";
+ $("kind").textContent=c?c.kind:mine?"YOUR TURN":"WAIT";
+ $("prompt").textContent=c?c.q:mine?"Choose your challenge.":G.players[G.turn]+" is choosing…";
+ $("hint").textContent=c?"For "+G.players[G.turn]+" · Take your time.":"";
+ $("choices").style.display=!c&&mine?"grid":"none";
+ $("actions").style.display=c?"flex":"none";$("next").style.display=mine?"":"none";
+}
+function sync(){render();if(host)pub("s",{state:G})}
+function act(a,from){
+ if(!G)return;const mine=from===G.turn;
+ if((a==="truth"||a==="dare")&&mine&&!G.card){
+  const s=stage(G.round)[0],all=decks[s][a];let free=all.filter(q=>!used.includes(q));
+  if(!free.length){used=used.filter(q=>!all.includes(q));free=all}
+  const q=free[Math.floor(Math.random()*free.length)];used.push(q);
+  G.card={q,kind:a.toUpperCase()+" · "+s.toUpperCase()};
+ }else if(G.card&&(a==="skip"||(a==="next"&&mine))){if(a==="next")G.score[G.turn]++;G.card=null;G.round++;G.turn=1-G.turn}
+ else if(a==="restart"){G.card=null;G.round=0;G.turn=0;G.score=[0,0];used=[]}
+ else if(a==="bold"){G.card=null;G.round=Math.max(G.round,9)}
+ sync();
+}
+const send=a=>{if(!net||!net.connected)return note("Not connected yet.");host?act(a,0):pub("g",{act:a})};
+["truth","dare","skip","next","bold"].forEach(i=>$(i).onclick=()=>send(i));
+$("restart").onclick=()=>{if(confirm("Restart the game?"))send("restart")};
+let name="",id=room,seenAt=0;
+const pub=(t,m)=>{if(net&&net.connected)net.publish("afterdark/"+id+"/"+t,JSON.stringify(m),{qos:1})};
+if(host){try{id=sessionStorage.getItem("room")}catch(e){}
+ if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");try{sessionStorage.setItem("room",id)}catch(e){}}}
+const hello=()=>pub("g",{join:name});
+$("start").onclick=()=>{
+ if(typeof mqtt==="undefined")return note("Could not load. Check internet and reload.");
+ name=$("me").value.trim()||(host?"Player 1":"Player 2");$("start").disabled=true;note("Connecting…");
+ net=mqtt.connect("wss://broker.emqx.io:8084/mqtt",{reconnectPeriod:3000,connectTimeout:15000});
+ net.on("connect",()=>net.subscribe("afterdark/"+id+"/"+(host?"g":"s"),{qos:1},err=>{
+  if(err)return note("Connection problem. Reload and try again.");
+  if(host){$("link").value=location.href.split("#")[0]+"#r="+id;$("invite").style.display="block";note("Send this link to your partner.");sync()}
+  else{note("Waiting for your partner’s page…");hello()}}));
+ net.on("message",(t,buf)=>{let d;try{d=JSON.parse(buf)}catch(e){return}
+  if(!host){if(d.state){seenAt=Date.now();G=d.state;note("Connected ♥");render()}return}
+  if(d.join!==undefined){const n=String(d.join).slice(0,18)||"Player 2";
+   if(G)G.players[1]=n;else G={players:[name,n],score:[0,0],turn:0,round:0,card:null};note("Connected ♥");sync()}
+  else act(d.act,1)});
+ net.on("offline",()=>note("No internet connection. Retrying…"));
+ net.on("error",()=>note("Server connection problem. Retrying…"));
+ if(!host)setInterval(()=>{hello();if(seenAt&&Date.now()-seenAt>12000)note("Partner is not responding. Ask them to open the game.")},4000);
+};
+$("share").onclick=$("copy").onclick=async()=>{const url=$("link").value||location.href;
+ try{await navigator.clipboard.writeText(url);note("Link copied")}catch(e){$("link").select();note("Press and hold the link to copy it.")}};
+if(!host)$("start").textContent="JOIN ROOM ♥";
+</script>
+</body></html>
